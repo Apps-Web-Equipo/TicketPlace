@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+    <title>Crear Cuenta | TicketPlace</title>
+</head>
+<body>
+
+    <header class="main-header">
+        <a th:href="@{/index}" class="header-logo">TicketPlace</a>
+        <nav class="header-nav">
+            <a th:href="@{/iniciar-sesion}" class="nav-link">Iniciar Sesión</a>
+            <a th:href="@{/crear-cuenta}" class="nav-link">Registrarse</a>
+        </nav>
+    </header>
+
+    <main class="login-page">
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="label-info-brand">TicketPlace</span>
+                <h1 class="hero-title">Tu acceso premium a los mejores eventos.</h1>
+                <p class="hero-description">Únete a nuestra comunidad exclusiva y descubre experiencias diseñadas para elevar tu estilo de vida urbano.</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="form-card">
+                <header class="card-header">
+                    <h2 class="form-card-title">Registro</h2>
+                    <p>¿Ya tienes una cuenta? <a th:href="@{/iniciar-sesion}" class="form-link-action">Inicia sesión</a></p>
+                </header>
+
+                <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+                <form th:action="@{/crear-cuenta}" method="post" class="login-form">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                    <div class="form-group">
+                        <label for="nombre" class="label-input-info">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre"
+                               class="form-input-field" placeholder="Ej. Juan Pérez" required
+                               minlength="3" maxlength="250">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="label-input-info">Correo electrónico</label>
+                        <input type="email" id="email" name="email"
+                               class="form-input-field" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="label-input-info">Contraseña</label>
+                        <input type="password" id="password" name="password"
+                               class="form-input-field" placeholder="••••••••" required minlength="8">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="repassword" class="label-input-info">Confirmar contraseña</label>
+                        <input type="password" id="repassword" name="confirmarPassword"
+                               class="form-input-field" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tel" class="label-input-info">Número de teléfono</label>
+                        <input type="tel" id="tel" name="telefono"
+                               class="form-input-field" placeholder="Ej. 1234567890"
+                               pattern="[0-9]{10}" required>
+                    </div>
+
+                    <button type="submit" class="form-submit-btn">Registrarse</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos | TicketPlace</title>
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body>
+
+    <header class="main-header">
+        <a th:href="@{/index}" class="header-logo">TicketPlace</a>
+        <nav class="header-nav">
+            <a th:href="@{/eventos}" class="nav-link">Explorar eventos</a>
+            <a th:href="@{/iniciar-sesion}" class="nav-link">Iniciar Sesión</a>
+            <a th:href="@{/crear-cuenta}" class="nav-link">Registrarse</a>
+        </nav>
+    </header>
+
+    <main class="eventos-page">
+        <aside class="filtros-sidebar">
+            <h3>Filtros</h3>
+            <form th:action="@{/eventos}" method="get">
+                <div class="filtro-group">
+                    <label>Categoría</label>
+                    <select name="categoria">
+                        <option value="">Todas</option>
+                        <option value="MUSICA">Conciertos</option>
+                        <option value="DEPORTES">Deportes</option>
+                        <option value="TEATRO">Teatro</option>
+                        <option value="FESTIVAL">Festivales</option>
+                        <option value="FAMILIAR">Familiar</option>
+                        <option value="CONFERENCIA">Conferencias</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit-btn">Filtrar</button>
+            </form>
+        </aside>
+
+        <section class="eventos-grid-section">
+            <h2 class="section-title">Todos los eventos</h2>
+            <p class="section-empty">Próximamente habrá eventos disponibles.</p>
+        </section>
+    </main>
+
+</body>
+</html>

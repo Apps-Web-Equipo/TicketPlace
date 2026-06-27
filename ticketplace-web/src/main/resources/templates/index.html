@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketPlace</title>
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body>
+
+    <header class="main-header">
+        <a th:href="@{/index}" class="header-logo">TicketPlace</a>
+        <nav class="header-nav">
+            <a th:href="@{/eventos}" class="nav-link">Explorar eventos</a>
+            <a th:href="@{/iniciar-sesion}" class="nav-link">Iniciar Sesión</a>
+            <a th:href="@{/crear-cuenta}" class="nav-link">Registrarse</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section-home">
+            <div class="hero-content">
+                <span class="label-info-brand">TicketPlace</span>
+                <h1 class="hero-title">Tu acceso premium a los mejores eventos.</h1>
+                <p class="hero-description">Descubre conciertos, deportes, teatro y mucho más. Compra tus boletos de forma segura y rápida.</p>
+                <a th:href="@{/eventos}" class="btn-hero">Explorar eventos</a>
+            </div>
+        </section>
+
+        <section class="section-categorias">
+            <h2 class="section-title">Categorías</h2>
+            <div class="categorias-grid">
+                <a th:href="@{/eventos(categoria=MUSICA)}" class="categoria-item">Conciertos</a>
+                <a th:href="@{/eventos(categoria=DEPORTES)}" class="categoria-item">Deportes</a>
+                <a th:href="@{/eventos(categoria=TEATRO)}" class="categoria-item">Teatro</a>
+                <a th:href="@{/eventos(categoria=FESTIVAL)}" class="categoria-item">Festivales</a>
+                <a th:href="@{/eventos(categoria=FAMILIAR)}" class="categoria-item">Familiar</a>
+                <a th:href="@{/eventos(categoria=CONFERENCIA)}" class="categoria-item">Conferencias</a>
+            </div>
+        </section>
+
+        <section class="section-eventos">
+            <h2 class="section-title">Próximos eventos</h2>
+            <p class="section-empty">Próximamente habrá eventos disponibles.</p>
+        </section>
+    </main>
+
+</body>
+</html>
