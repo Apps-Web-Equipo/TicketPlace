@@ -26,12 +26,13 @@ public class Evento {
     @NotNull
     private LocalDateTime fecha;
 
-    private LocalDateTime fechaFin;
 
-    private String imagenUrl;
 
-    @Positive
-    private int capacidadTotal;
+    private String portadaUrl;
+
+    private String croquisUrl;
+
+
 
     @Enumerated(EnumType.STRING)
     private CategoriaEvento categoria;
@@ -52,20 +53,21 @@ public class Evento {
 
     public Evento() {}
 
-    public Evento(String nombre, String descripcion, LocalDateTime fecha, LocalDateTime fechaFin,
-                  String imagenUrl, int capacidadTotal, CategoriaEvento categoria,
+    public Evento(String nombre, String descripcion, LocalDateTime fecha,
+                  String portadaUrl, String croquisUrl, CategoriaEvento categoria,
                   EstadoEvento estado, Organizador organizador, Lugar lugar) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.fecha = fecha;
-        this.fechaFin = fechaFin;
-        this.imagenUrl = imagenUrl;
-        this.capacidadTotal = capacidadTotal;
+        this.portadaUrl = portadaUrl;
+        this.croquisUrl = croquisUrl;
         this.categoria = categoria;
         this.estado = estado;
         this.organizador = organizador;
         this.lugar = lugar;
     }
+
+
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -79,14 +81,25 @@ public class Evento {
     public LocalDateTime getFecha() { return fecha; }
     public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
 
-    public LocalDateTime getFechaFin() { return fechaFin; }
-    public void setFechaFin(LocalDateTime fechaFin) { this.fechaFin = fechaFin; }
 
-    public String getImagenUrl() { return imagenUrl; }
-    public void setImagenUrl(String imagenUrl) { this.imagenUrl = imagenUrl; }
 
-    public int getCapacidadTotal() { return capacidadTotal; }
-    public void setCapacidadTotal(int capacidadTotal) { this.capacidadTotal = capacidadTotal; }
+    public String getPortadaUrl() {
+        return portadaUrl;
+    }
+
+    public void setPortadaUrl(String portadaUrl) {
+        this.portadaUrl = portadaUrl;
+    }
+
+    public String getCroquisUrl() {
+        return croquisUrl;
+    }
+
+    public void setCroquisUrl(String croquisUrl) {
+        this.croquisUrl = croquisUrl;
+    }
+
+
 
     public CategoriaEvento getCategoria() { return categoria; }
     public void setCategoria(CategoriaEvento categoria) { this.categoria = categoria; }
